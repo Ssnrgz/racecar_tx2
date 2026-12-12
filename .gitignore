@@ -1,0 +1,19 @@
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# Runtime bags, backups, and logs
+data/backups/
+data/bags/
+data/runs/
+*.bag
+*.db3
+*.mcap
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+*~
