@@ -46,6 +46,14 @@ All real-time runtime nodes (sensor drivers, filtering, EKF fusion, Nav2, safety
 | **Mission Runner** | `mission_runner` (C++17) | 3 non-overlapping `NavigateThroughPoses` legs: **Lap 1 → 10 s stop bay dwell → Lap 2 (bypass stop) → Park bay (`COMPLETED`)** |
 | **Web Visualization** | `ros-humble-foxglove-bridge` | Lightweight C++ WebSocket bridge (`ws://<TX2_IP>:8765`) for zero-crash browser visualization |
 
+### Test Arena & Vehicle Specifications
+- **Real Test Arena Dimensions:** `9.33 m × 4.19 m` (measured ground truth; occupancy map resolution `0.05 m/px`, `326 × 197 px`)
+- **Vehicle Platform:** 1/10-scale Ackermann F1TENTH (`wheelbase: 0.33 m`, `max_steering: 0.42 rad`, `body: 0.55 m × 0.40 m`)
+- **Compute & Sensors:** NVIDIA Jetson TX2 (`aarch64`), VESC (`speed_to_erpm_gain: 3850`), RPLIDAR (`+0.28 m` forward of rear axle), 2× BNO055 UART IMUs
+
+### Demo Videos
+> *Test videos will be added here.*
+
 ### Quick Start on Jetson TX2
 
 #### 1. Pull & Start the Docker Container
@@ -146,6 +154,14 @@ docker pull ssnrgz/racecar_tx2:latest
 | **Yerel Kontrolcü** | `RegulatedPurePursuitController` | Sabit sönümlü `lookahead`, VESC tork alt sınırı hız koruması, `command_gate` acil fren |
 | **Görev Yöneticisi** | `mission_runner` (C++17) | 3 çakışmasız `NavigateThroughPoses` etabı: **1. Tur → Durakta 10 sn bekle → 2. Tur (durağı pas geç) → Orta Park (`COMPLETED`)** |
 | **Web Görselleştirme** | `ros-humble-foxglove-bridge` | Hafif C++ WebSocket köprüsü (`ws://<TX2_IP>:8765`), tarayıcıda çökmesiz izleme |
+
+### Çalışma Alanı ve Araç Özellikleri
+- **Gerçek Test Alanı Boyutları:** `9.33 m × 4.19 m` (ölçülen gerçek oda; harita çözünürlüğü `0.05 m/px`, `326 × 197 px`)
+- **Araç Platformu:** 1/10 ölçekli Ackermann F1TENTH (`dingil mesafesi: 0.33 m`, `maks. direksiyon: 0.42 rad`, `gövde: 0.55 m × 0.40 m`)
+- **Bilgisayar & Sensörler:** NVIDIA Jetson TX2 (`aarch64`), VESC (`speed_to_erpm_gain: 3850`), RPLIDAR (arka akstan `+0.28 m` önde), 2× BNO055 UART IMU
+
+### Demo Videoları
+> *Test videoları buraya eklenecektir.*
 
 ### Hızlı Kurulum ve Çalıştırma (Jetson TX2)
 
