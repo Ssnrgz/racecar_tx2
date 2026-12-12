@@ -121,15 +121,31 @@ docker pull ssnrgz/racecar_tx2:latest
 
 Çalışma zamanındaki tüm gerçek zamanlı düğümler (sensör sürücüleri, filtreleme, 4-sensörlü EKF füzyonu, Nav2, güvenlik kapısı ve görev yöneticisi) **C++ / C++17** ile çalışır; Python yalnızca launch dosyalarında kullanılır.
 
-### Çalışan Mimari ve Algoritmalar
-- **Sensör Ön İşleme:** C++17 `scan_filter` (`/scan → /scan_filtered`, arka şasi `-60°..+60°` maskeleme) ve VESC boşta hız deadband filtresi (`vesc_to_odom`).
-- **4-Sensörlü EKF (`robot_localization`):** Güven önceliği **2× BNO055 IMU (`0.0025`) > LiDAR `rf2o` (`0.05`) > Tekerlek (`0.25/0.50`)** olacak şekilde `/odometry/filtered` ve `odom → base_link` TF üretimi.
-- **Çift Harita Mimarisi (Dual Map Server):**
-  - `/map` (`ss1.yaml` — gerçek 4 duvar) yalnızca **AMCL** konumlandırması için kullanılır.
-  - `/costmap_map` (`ss1_track.yaml` — çizili orta ada/şerit/cep) yalnızca `global_costmap` ve `local_costmap` için kullanılır.
-- **Planlama & Kontrol:** `SmacPlannerHybrid` (Hybrid A*, `REEDS_SHEPP`) + `RegulatedPurePursuitController` + `velocity_smoother` + `command_gate`.
-- **Ackermann Davranış Ağacı (`navigate_through_poses_circuit.xml`):** `50 Hz` `RemovePassedGoals`, yerinde dönmeyen Ackermann araç için `Spin` yerine `ClearEntireCostmap` + `BackUp`.
-- **2 Turlu Durak + Park Görevi (`mission_runner` — C++17):** 3 çakışmasız `NavigateThroughPoses` etabı ile **1. Tur → Durakta 10 sn bekleme → 2. Tur (durakta beklemeden) → Orta park (`COMPLETED`)**.
+### Sistem Mimarisi ve Algoritmalar
+
+```text
+  [VESC] ──► vesc_to_odom (boşta deadband) ──┐
+  [RPLIDAR] ─► scan_filter ─► rf2o_odom ─────┼─► 4-Sensörlü EKF (robot_localization) ─► odom → base_link
+  [2× BNO055 IMU] (/imu0, /imu1) ────────────┘
+
+  [/map (ss1.yaml — 4 gerçek duvar)] ────────► AMCL (Parçacık Filtresi) ─────────────► map → odom
+  [/costmap_map (ss1_track.yaml — pist)] ────► Global & Local Costmap (Çift Harita Sunucusu)
+
+  mission_runner (C++17, NavigateThroughPoses)
+     └─► Davranış Ağacı (50 Hz RemovePassedGoals, Ackermann BackUp, Spin yok)
+         └─► SmacPlannerHybrid (Hybrid A*, REEDS_SHEPP)
+             └─► RegulatedPurePursuitController ─► velocity_smoother ─► command_gate ─► VESC
+```
+
+| Katman | Bileşen | Öne Çıkan Detaylar |
+|---|---|---|
+| **Sensör Ön İşleme** | `scan_filter` (C++17), `vesc_to_odom` | Arka şasi yansımalarını maskeler (`-60°..+60°`), VESC boşta FOC gürültü deadband filtresi |
+| **Odometri Füzyonu** | `robot_localization` (EKF) | Güven önceliği: **2× IMU (`0.0025`) > LiDAR `rf2o` (`0.05`) > Tekerlek (`0.25/0.50`)** |
+| **Çift Haritalı Lokalizasyon** | AMCL + Çift `map_server` | `/map` (`ss1.yaml`, gerçek 4 duvar) AMCL için; `/costmap_map` (`ss1_track.yaml`, çizili ada/cep) costmap'ler için |
+| **Global Planlayıcı** | `SmacPlannerHybrid` (Hybrid A*) | Ackermann kinematiği (`REEDS_SHEPP`), C² gradyan yol yumuşatma |
+| **Yerel Kontrolcü** | `RegulatedPurePursuitController` | Sabit sönümlü `lookahead`, VESC tork alt sınırı hız koruması, `command_gate` acil fren |
+| **Görev Yöneticisi** | `mission_runner` (C++17) | 3 çakışmasız `NavigateThroughPoses` etabı: **1. Tur → Durakta 10 sn bekle → 2. Tur (durağı pas geç) → Orta Park (`COMPLETED`)** |
+| **Web Görselleştirme** | `ros-humble-foxglove-bridge` | Hafif C++ WebSocket köprüsü (`ws://<TX2_IP>:8765`), tarayıcıda çökmesiz izleme |
 
 ### Hızlı Kurulum ve Çalıştırma (Jetson TX2)
 
@@ -185,6 +201,16 @@ ros2 service call /mission/stop std_srvs/srv/Trigger {}
 ros2 run racecar_bringup klavye
 ```
 > Otonom Nav2 sürüşüne geçmeden önce `klavye` sürecini kapat (`pkill -9 -f klavye`); aksi halde `command_gate` manuel öncelikten dolayı Nav2'yi kilitler.
+
+### Workspace Yapısı (`/home/jetson/racecar_ws`)
+
+| Klasör | İçerik |
+|---|---|
+| `src/racecar_autonomy/` | C++17 `scan_filter`, `mission_runner`, `circuit_runner`, `config/ss1_mission.yaml`, `launch/mission_tour.launch.py` |
+| `src/racecar_bringup/` | Launch dosyaları, `nav2_orin_tx2.yaml`, `ekf_fusion.yaml`, `vehicle.yaml`, Ackermann Davranış Ağaçları (`behavior_trees/`) |
+| `src/racecar_control/` & `src/racecar_sensors/` | `command_gate` (güvenlik kapısı), çift `bno055_uart` IMU sürücüsü |
+| `src/rf2o_laser_odometry/` & `src/vesc_*` | LiDAR odometrisi ve VESC Ackermann motor/odometri sürücüleri |
+| `maps/` | `ss1.{pgm,yaml}` (AMCL gerçek duvarlar) ve `ss1_track.{pgm,yaml}` (Costmap sanal pist/ada/cep) |
 
 ### Rota ve Parametre Düzenleme (Derleme Gerektirmez)
 `racecar_bringup` ve `racecar_autonomy` paketleri `--symlink-install` ile kuruludur. Aşağıdaki dosyaları düzenleyip ilgili launch sekmesini yeniden başlatman yeterlidir:
