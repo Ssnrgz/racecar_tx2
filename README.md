@@ -50,6 +50,13 @@ All real-time runtime nodes (sensor drivers, filtering, EKF fusion, Nav2, safety
 - **Vehicle Platform:** 1/10-scale Ackermann F1TENTH (`wheelbase: 0.33 m`, `max_steering: 0.42 rad`, `body: 0.55 m × 0.40 m`)
 - **Compute & Sensors:** NVIDIA Jetson TX2 (`aarch64`), VESC (`speed_to_erpm_gain: 3850`), RPLIDAR (`+0.28 m` forward of rear axle), 2× BNO055 UART IMUs
 
+### Demo Video
+Autonomous 2-lap mission (**Lap 1 → 10 s stop bay dwell → Lap 2 bypass → Park bay**) running live on Jetson TX2:
+
+- **Watch / Download (MP4):** [media/autonomous_2lap_demo.mp4](media/autonomous_2lap_demo.mp4)
+
+https://github.com/Ssnrgz/racecar_tx2/raw/main/media/autonomous_2lap_demo.mp4
+
 ### Quick Start on Jetson TX2
 
 #### 1. Pull & Start the Docker Container
@@ -148,6 +155,13 @@ docker pull ssnrgz/racecar_tx2:latest
 - **Gerçek Test Alanı Boyutları:** `9.33 m × 4.19 m` (ölçülen gerçek oda; harita çözünürlüğü `0.05 m/px`, `326 × 197 px`)
 - **Araç Platformu:** 1/10 ölçekli Ackermann F1TENTH (`dingil mesafesi: 0.33 m`, `maks. direksiyon: 0.42 rad`, `gövde: 0.55 m × 0.40 m`)
 - **Bilgisayar & Sensörler:** NVIDIA Jetson TX2 (`aarch64`), VESC (`speed_to_erpm_gain: 3850`), RPLIDAR (arka akstan `+0.28 m` önde), 2× BNO055 UART IMU
+
+### Demo Videosu
+Jetson TX2 üzerinde gerçek zamanlı çalışan 2 turlu otonom görev (**1. Tur → Durakta 10 sn bekleme → 2. Tur durağı pas geçme → Orta Park**):
+
+- **İzle / İndir (MP4):** [media/autonomous_2lap_demo.mp4](media/autonomous_2lap_demo.mp4)
+
+https://github.com/Ssnrgz/racecar_tx2/raw/main/media/autonomous_2lap_demo.mp4
 
 ### Hızlı Kurulum ve Çalıştırma (Jetson TX2)
 
