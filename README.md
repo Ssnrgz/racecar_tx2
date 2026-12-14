@@ -1,6 +1,7 @@
 # Autonomous 1/10 Ackermann Racecar — Jetson TX2 (ROS 2 Humble)
 
 [![Docker Image](https://img.shields.io/badge/Docker%20Hub-ssnrgz%2Fracecar__tx2-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/ssnrgz/racecar_tx2)
+[![Demo Video](https://img.shields.io/badge/YouTube-Demo%20Video-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/shorts/8OzuCFO0N6Y)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/humble/)
 [![Platform](https://img.shields.io/badge/Platform-Jetson%20TX2%20(aarch64)-76B900?logo=nvidia&logoColor=white)](https://developer.nvidia.com/embedded/jetson-tx2)
 [![Language](https://img.shields.io/badge/Runtime-C%2B%2B17-00599C?logo=cplusplus&logoColor=white)](https://isocpp.org/)
@@ -53,9 +54,10 @@ All real-time runtime nodes (sensor drivers, filtering, EKF fusion, Nav2, safety
 ### Demo Video
 Autonomous 2-lap mission (**Lap 1 → 10 s stop bay dwell → Lap 2 bypass → Park bay**) running live on Jetson TX2:
 
-- **Watch / Download (MP4):** [media/autonomous_2lap_demo.mp4](media/autonomous_2lap_demo.mp4)
+[![Watch on YouTube](https://img.shields.io/badge/YouTube-Watch%20Demo%20Video-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/shorts/8OzuCFO0N6Y)
 
-https://github.com/Ssnrgz/racecar_tx2/raw/main/media/autonomous_2lap_demo.mp4
+- **YouTube:** https://www.youtube.com/shorts/8OzuCFO0N6Y
+- **Direct MP4 (in-repo):** [media/autonomous_2lap_demo.mp4](media/autonomous_2lap_demo.mp4)
 
 ### Quick Start on Jetson TX2
 
@@ -159,9 +161,10 @@ docker pull ssnrgz/racecar_tx2:latest
 ### Demo Videosu
 Jetson TX2 üzerinde gerçek zamanlı çalışan 2 turlu otonom görev (**1. Tur → Durakta 10 sn bekleme → 2. Tur durağı pas geçme → Orta Park**):
 
-- **İzle / İndir (MP4):** [media/autonomous_2lap_demo.mp4](media/autonomous_2lap_demo.mp4)
+[![YouTube'da İzle](https://img.shields.io/badge/YouTube-Demo%20Videosunu%20%C4%B0zle-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/shorts/8OzuCFO0N6Y)
 
-https://github.com/Ssnrgz/racecar_tx2/raw/main/media/autonomous_2lap_demo.mp4
+- **YouTube:** https://www.youtube.com/shorts/8OzuCFO0N6Y
+- **Doğrudan MP4 (repo içi):** [media/autonomous_2lap_demo.mp4](media/autonomous_2lap_demo.mp4)
 
 ### Hızlı Kurulum ve Çalıştırma (Jetson TX2)
 
