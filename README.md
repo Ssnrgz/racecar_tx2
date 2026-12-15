@@ -5,6 +5,7 @@
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/humble/)
 [![Platform](https://img.shields.io/badge/Platform-Jetson%20TX2%20(aarch64)-76B900?logo=nvidia&logoColor=white)](https://developer.nvidia.com/embedded/jetson-tx2)
 [![Language](https://img.shields.io/badge/Runtime-C%2B%2B17-00599C?logo=cplusplus&logoColor=white)](https://isocpp.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **English** | **[Türkçe](#-türkçe)**
 
@@ -109,11 +110,29 @@ ros2 run racecar_bringup klavye
 > Close `klavye` (`pkill -9 -f klavye`) before running autonomous Nav2 — manual teleop has higher priority in `command_gate`.
 
 ### Workspace Layout (`/home/jetson/racecar_ws`)
-- `src/racecar_autonomy/` — C++17 `scan_filter`, `mission_runner`, `circuit_runner`, `config/ss1_mission.yaml`
-- `src/racecar_bringup/` — Launch files, `nav2_orin_tx2.yaml`, `ekf_fusion.yaml`, `vehicle.yaml`, Ackermann Behavior Trees
-- `src/racecar_control/` & `src/racecar_sensors/` — `command_gate`, dual `bno055_uart`
-- `src/rf2o_laser_odometry/` & `src/vesc_*` — LiDAR odometry & VESC Ackermann drivers
-- `maps/` — `ss1.{pgm,yaml}` (AMCL real walls) & `ss1_track.{pgm,yaml}` (costmap virtual track)
+- `src/racecar_autonomy/` — C++17 `scan_filter`, `mission_runner`, `circuit_runner`, `waypoint_loader`
+- `src/racecar_control/` — C++17 `command_gate` (50 Hz safety watchdog, manual/autonomous arbitration, hard obstacle stop)
+- `config/` — `nav2_orin_tx2.yaml` (Set 1), `nav2_dynamic_obstacle_tx2.yaml` (Set 2), `nav2_mppi_obstacle_tx2.yaml` (Set 3), `ekf_fusion.yaml`, `vehicle.yaml`, `ss1_mission.yaml`, `ss1_empty_loop.yaml`
+- `behavior_trees/` — Ackermann-safe `navigate_through_poses_circuit.xml` & `navigate_dynamic_obstacle.xml`
+- `launch/` — `fusion_bringup.launch.py`, `fusion_navigation.launch.py`, `mission_tour.launch.py`, `circuit_tour.launch.py`
+- `scripts/preflight_check.sh` — Pre-flight verification for USB serial sensors, `jetson_clocks`, thermals, and `ROS_DOMAIN_ID=17`
+- `docs/ENGINEERING_NOTES.md` — Deep-dive on Dual-Map rationale, EKF hierarchy, VESC FOC torque floor, FTDI↔BNO055 wiring, and troubleshooting
+
+### Navigation Profiles (Swappable via `params_file`)
+
+| Profile | Config File | Planner + Controller | Use Case |
+| :--- | :--- | :--- | :--- |
+| **Set 1** *(Default)* | `config/nav2_orin_tx2.yaml` | `SmacPlannerHybrid (REEDS_SHEPP)` + `RegulatedPurePursuit` | 2-lap virtual track + 10 s stop bay + center park bay |
+| **Set 2** *(Fast 2D)* | `config/nav2_dynamic_obstacle_tx2.yaml` | `SmacPlanner2D` + `RegulatedPurePursuit` | Low-CPU empty-room dynamic obstacle avoidance |
+| **Set 3** *(Predictive)* | `config/nav2_mppi_obstacle_tx2.yaml` | `ThetaStarPlanner` + `MPPIController (Ackermann)` | Predictive dynamic & sudden-obstacle avoidance on TX2 |
+
+```bash
+# Example: Run Set 3 (ThetaStar + MPPI Ackermann) in the empty room
+ros2 launch racecar_bringup fusion_navigation.launch.py \
+  map:=/home/jetson/racecar_ws/maps/ss1.yaml \
+  costmap_map:=/home/jetson/racecar_ws/maps/ss1.yaml \
+  params_file:=/home/jetson/racecar_ws/src/racecar_bringup/config/nav2_mppi_obstacle_tx2.yaml
+```
 
 ---
 
@@ -215,18 +234,25 @@ ros2 run racecar_bringup klavye
 ```
 > Otonom Nav2 sürüşüne geçmeden önce `klavye` sürecini kapat (`pkill -9 -f klavye`); aksi halde `command_gate` manuel öncelikten dolayı Nav2'yi kilitler.
 
-### Workspace Yapısı (`/home/jetson/racecar_ws`)
+### Repo ve Workspace Yapısı
 
-| Klasör | İçerik |
-|---|---|
-| `src/racecar_autonomy/` | C++17 `scan_filter`, `mission_runner`, `circuit_runner`, `config/ss1_mission.yaml`, `launch/mission_tour.launch.py` |
-| `src/racecar_bringup/` | Launch dosyaları, `nav2_orin_tx2.yaml`, `ekf_fusion.yaml`, `vehicle.yaml`, Ackermann Davranış Ağaçları (`behavior_trees/`) |
-| `src/racecar_control/` & `src/racecar_sensors/` | `command_gate` (güvenlik kapısı), çift `bno055_uart` IMU sürücüsü |
-| `src/rf2o_laser_odometry/` & `src/vesc_*` | LiDAR odometrisi ve VESC Ackermann motor/odometri sürücüleri |
-| `maps/` | `ss1.{pgm,yaml}` (AMCL gerçek duvarlar) ve `ss1_track.{pgm,yaml}` (Costmap sanal pist/ada/cep) |
+| Klasör / Dosya | İçerik |
+| :--- | :--- |
+| `src/racecar_autonomy/` | C++17 `scan_filter`, `mission_runner`, `circuit_runner`, `waypoint_loader` |
+| `src/racecar_control/` | C++17 `command_gate` (50 Hz güvenlik kapısı, manuel öncelik, sensör zaman aşımı, yakın engel freni) |
+| `config/` | `nav2_orin_tx2.yaml` (Set 1), `nav2_dynamic_obstacle_tx2.yaml` (Set 2), `nav2_mppi_obstacle_tx2.yaml` (Set 3), `ekf_fusion.yaml`, `vehicle.yaml`, `ss1_mission.yaml`, `ss1_empty_loop.yaml` |
+| `behavior_trees/` | Ackermann uyumlu `navigate_through_poses_circuit.xml` ve `navigate_dynamic_obstacle.xml` (`Spin` yok) |
+| `launch/` | `fusion_bringup.launch.py`, `fusion_navigation.launch.py`, `mission_tour.launch.py`, `circuit_tour.launch.py` |
+| `scripts/preflight_check.sh` | Uçuş/sürüş öncesi USB sensör (`/dev/serial/by-id`), `jetson_clocks`, sıcaklık ve `ROS_DOMAIN_ID=17` kontrol betiği |
+| `docs/ENGINEERING_NOTES.md` | Çift harita mimarisi, EKF güven hiyerarşisi, VESC tork eşiği, FTDI↔BNO055 pin şeması ve sorun giderme rehberi |
+
+### Navigasyon Profilleri (`params_file` ile Seçilebilir)
+
+| Profil | Yapılandırma Dosyası | Planlayıcı + Kontrolcü | Kullanım Senaryosu |
+| :--- | :--- | :--- | :--- |
+| **Set 1** *(Varsayılan)* | `config/nav2_orin_tx2.yaml` | `SmacPlannerHybrid (REEDS_SHEPP)` + `RegulatedPurePursuit` | 2 turlu pist + 10 sn durak + orta park görevi |
+| **Set 2** *(Hızlı 2B)* | `config/nav2_dynamic_obstacle_tx2.yaml` | `SmacPlanner2D` + `RegulatedPurePursuit` | Boş odada düşük CPU ile hızlı dinamik engel kaçınma |
+| **Set 3** *(Öngörülü)* | `config/nav2_mppi_obstacle_tx2.yaml` | `ThetaStarPlanner` + `MPPIController (Ackermann)` | Boş odada öngörülü ani ve rota içi engel kaçınma |
 
 ### Rota ve Parametre Düzenleme (Derleme Gerektirmez)
-`racecar_bringup` ve `racecar_autonomy` paketleri `--symlink-install` ile kuruludur. Aşağıdaki dosyaları düzenleyip ilgili launch sekmesini yeniden başlatman yeterlidir:
-- Görev noktaları ve durak bekleme süresi: `/home/jetson/racecar_ws/src/racecar_autonomy/config/ss1_mission.yaml`
-- Nav2 parametreleri: `/home/jetson/racecar_ws/src/racecar_bringup/config/nav2_orin_tx2.yaml`
-- Sensör/araç kalibrasyonu: `/home/jetson/racecar_ws/src/racecar_bringup/config/vehicle.yaml`
+`racecar_bringup` ve `racecar_autonomy` paketleri `--symlink-install` ile kuruludur. İlgili YAML dosyasını düzenleyip sadece o launch sekmesini yeniden başlatman yeterlidir; detaylı mühendislik notları ve sorun giderme için [docs/ENGINEERING_NOTES.md](docs/ENGINEERING_NOTES.md) dosyasına bakabilirsin.

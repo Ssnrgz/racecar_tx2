@@ -1,0 +1,54 @@
+# 2-Lap Mission Configuration using user-selected 11 RViz points
+#
+# Sequence:
+#   - Lap 1: P1 -> P2 -> P3 -> P4 (STOP BAY: exact stop + 10.0 s wait!)
+#            -> P5 -> P6 -> P7 -> P8 -> P9
+#   - Lap 2: P1 -> P2 -> P3 -> P4 (NO stop/wait!) -> P5 -> P6 -> P7 -> P8
+#            -> P10 -> P11 (PARK BAY: exact stop + COMPLETED!)
+
+mission_runner:
+  ros__parameters:
+    frame_id: "map"
+    advance_radius_m: 0.35
+    stop_wait_sec: 10.0
+    max_retries: 10
+    retry_delay_ms: 800
+
+    # --- TUR 1 (Durak oncesi): P1 -> P2 -> P3 ---
+    lap1_before_stop_xy: [
+      2.65,  0.00,
+      4.80,  0.00,
+      6.05,  0.90
+    ]
+
+    # --- DURAK: P4 (tam dur + 10.0 saniye bekle) ---
+    stop_bay_xy: [
+      6.20,  1.65
+    ]
+
+    # --- TUR 1 (Durak sonrasi): P5 -> P6 -> P7 -> P8 -> P9 ---
+    lap1_after_stop_xy: [
+      5.45,  2.45,
+      4.30,  2.88,
+      2.70,  2.96,
+      1.78,  2.43,
+      1.86,  0.85
+    ]
+
+    # --- TUR 2 (Durakta beklemeden P1 -> P8) ---
+    lap2_track_xy: [
+      2.65,  0.00,
+      4.80,  0.00,
+      6.05,  0.90,
+      6.20,  1.65,
+      5.45,  2.45,
+      4.30,  2.88,
+      2.70,  2.96,
+      1.78,  2.43
+    ]
+
+    # --- PARK (8'den sonra 10 -> 11, tam dur + COMPLETED) ---
+    park_bay_xy: [
+      0.95,  1.48,
+      -0.89, 1.42
+    ]

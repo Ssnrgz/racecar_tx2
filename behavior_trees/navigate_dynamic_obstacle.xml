@@ -1,0 +1,45 @@
+<!--
+  Fast-Response Ackermann Dynamic Obstacle Avoidance & Instant-Resume Behavior Tree (Task 5.1)
+  - Replans at 2.5 Hz (every 0.4 s) for rapid obstacle avoidance.
+  - On blockage (FollowPath collision abort):
+      1st recovery: Immediate costmap clear (0 s wait -> resumes instantly when obstacle clears!)
+      2nd recovery: Costmap clear + 1 s Wait
+      3rd recovery: Costmap clear + Ackermann-safe BackUp (0.35 m @ 0.78 m/s)
+  - Zero Spin behaviors (Ackermann-safe).
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="12" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithFastDynamicReplanning">
+        <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector"/>
+        <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector"/>
+        <RateController hz="1.5">
+          <RecoveryNode number_of_retries="2" name="ComputePathToPose">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="{selected_planner}"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="{selected_controller}"/>
+          <ClearEntireCostmap name="ClearLocalCostmap" service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <RoundRobin name="FastAckermannRecovery">
+        <Sequence name="InstantClearAndResume">
+          <ClearEntireCostmap name="ClearLocalFast" service_name="local_costmap/clear_entirely_local_costmap"/>
+          <ClearEntireCostmap name="ClearGlobalFast" service_name="global_costmap/clear_entirely_global_costmap"/>
+        </Sequence>
+        <Sequence name="ShortWaitForObstacle">
+          <ClearEntireCostmap name="ClearLocalWait" service_name="local_costmap/clear_entirely_local_costmap"/>
+          <ClearEntireCostmap name="ClearGlobalWait" service_name="global_costmap/clear_entirely_global_costmap"/>
+          <Wait wait_duration="1"/>
+        </Sequence>
+        <Sequence name="SafeAckermannBackUp">
+          <ClearEntireCostmap name="ClearLocalBackup" service_name="local_costmap/clear_entirely_local_costmap"/>
+          <ClearEntireCostmap name="ClearGlobalBackup" service_name="global_costmap/clear_entirely_global_costmap"/>
+          <BackUp backup_dist="0.35" backup_speed="0.78"/>
+        </Sequence>
+      </RoundRobin>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

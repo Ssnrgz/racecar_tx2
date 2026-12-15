@@ -1,0 +1,34 @@
+<!--
+  Ackermann-safe NavigateThroughPoses Behavior Tree for continuous multi-waypoint racing lines.
+  - RemovePassedGoals runs OUTSIDE RateController (at 50 Hz / every 20 ms!) so the car
+    NEVER misses a passed waypoint between planner ticks!
+  - ComputePathThroughPoses runs calmly at 0.5 Hz (every 2 s) on the cleaned goals list.
+  - NO Spin recovery (Ackermann cannot spin in place); uses ClearCostmap + BackUp instead.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="5" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector"/>
+        <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector"/>
+        <RemovePassedGoals input_goals="{goals}" output_goals="{goals}" radius="0.65" global_frame="map" robot_base_frame="base_link"/>
+        <RateController hz="0.5">
+          <RecoveryNode number_of_retries="2" name="ComputePathThroughPoses">
+            <ComputePathThroughPoses goals="{goals}" path="{path}" planner_id="{selected_planner}"/>
+            <ClearEntireCostmap name="ClearGlobal" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="{selected_controller}"/>
+          <ClearEntireCostmap name="ClearLocal" service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <Sequence name="ClearBackupAndReplan">
+        <ClearEntireCostmap name="ClearLocalRecovery" service_name="local_costmap/clear_entirely_local_costmap"/>
+        <ClearEntireCostmap name="ClearGlobalRecovery" service_name="global_costmap/clear_entirely_global_costmap"/>
+        <BackUp backup_dist="0.35" backup_speed="0.75"/>
+        <Wait wait_duration="1"/>
+      </Sequence>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>
