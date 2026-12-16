@@ -1,0 +1,452 @@
+{
+  "release": "standalone-prepared-20261126",
+  "core_source_version": "0.2.0",
+  "target": "ROS2 Humble / Ubuntu22.04 / aarch64 / Jetson TX2",
+  "built": false,
+  "tests_executed": false,
+  "vehicle_verified": false,
+  "deployed": false,
+  "third_party_driver_sources": "Imported by user-run preparer from vehicle, not bundled",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE.txt",
+      "sha256": "01e9e54837e88a01fcebc1df9ccc1339887b5239f0825e5d97c29e731a1554a2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b233ea48281bb626a2693ee92f29f8e7aa1d21050bea81649dc5cb3d862aa9e7"
+    },
+    {
+      "path": "VERSION",
+      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
+    },
+    {
+      "path": "benchmarks/benchmark_kernels.py",
+      "sha256": "8a4c73e543f315dd9374f77db50661b82b093cd428e456c60bf20cc5783a1203"
+    },
+    {
+      "path": "benchmarks/python_reference.py",
+      "sha256": "6ca834c498e42c808f06b2287773ff759a27caddf3c8772167a0f6cd774af509"
+    },
+    {
+      "path": "docs/KALIBRASYON.md",
+      "sha256": "ab9d94da4154e7c70bebcb4e80561db3b637bdd2dda130b850cb2f6ac30f7778"
+    },
+    {
+      "path": "docs/TEMIZ_WS_KURULUM.txt",
+      "sha256": "70b388b192cc8f02e726b001b40cc64fa790fee7e94b473f2af24fff2bac3ca7"
+    },
+    {
+      "path": "src/racecar_bringup/README.md",
+      "sha256": "04497b0a039fba3aad366059dc06a58e184d5c7e623e6c82d355464402ca13a0"
+    },
+    {
+      "path": "src/racecar_bringup/behavior_trees/navigate.xml",
+      "sha256": "3fa69d289fec18727587e5ec5b3aed51ff209f3628c2c53887a428ac2ce42326"
+    },
+    {
+      "path": "src/racecar_bringup/behavior_trees/through_poses.xml",
+      "sha256": "6b0a7d224131597a9cf401304af5c6472a926f3d54c1e18886737af579cedecf"
+    },
+    {
+      "path": "src/racecar_bringup/config/ekf.yaml",
+      "sha256": "09494c7d83d7934a6429aea2166b2e4e6b47e2d190310cbe25d2bd58d4e15e97"
+    },
+    {
+      "path": "src/racecar_bringup/config/nav2.yaml",
+      "sha256": "46ec0cbbcd04dd78e64169c62f132415e158642b88c1f72a3be8bfe6d2665e8a"
+    },
+    {
+      "path": "src/racecar_bringup/config/nav2_quality.yaml",
+      "sha256": "d4eb1bb0a32831637d3189be9bdf5e8d5878e7d0be3249b77f4538dce4998d7c"
+    },
+    {
+      "path": "src/racecar_bringup/config/slam.yaml",
+      "sha256": "329651baf4fc27f3438caa036e6c0717f9273e3c3d5dbed153ec4294c6ee02d7"
+    },
+    {
+      "path": "src/racecar_bringup/config/vehicle.yaml",
+      "sha256": "20a27c4f32997cd0fa8eaa1353e6fb880841aa750c1450a582624347f06ba404"
+    },
+    {
+      "path": "src/racecar_bringup/config/waypoints.example.yaml",
+      "sha256": "5739e03fc65835d42da1dcaa6a7ccc69f8e0d576369b1b0e51f7ad90ee4c63ad"
+    },
+    {
+      "path": "src/racecar_bringup/launch/hardware.launch.py",
+      "sha256": "585cff52658b46113dd10c4af94d4f0783d14721133a6f1618b177d21da3ef0f"
+    },
+    {
+      "path": "src/racecar_bringup/launch/mapping.launch.py",
+      "sha256": "337c87607276bd2fc5124aaa520bcdbe7b0d399ec3f86a6ba7a5c6c147046cd8"
+    },
+    {
+      "path": "src/racecar_bringup/launch/navigation.launch.py",
+      "sha256": "03fc20af47134bdccbf72f2524fc5fb70bbbcf1b9fc512f57d28ec27f0430fcd"
+    },
+    {
+      "path": "src/racecar_bringup/launch/normal.launch.py",
+      "sha256": "ed1c60741ad1a5ba101bee5dc52d2ba58fd75d3c3f763cf7337eb4cfa60ae5f4"
+    },
+    {
+      "path": "src/racecar_bringup/package.xml",
+      "sha256": "84c685d580297f2e0ae7f86f4a5b6cdef3d3f6d1d0173e6f1f7ca3e5b4fa181f"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/__init__.py",
+      "sha256": "fd12c3c62ec0872e68732de62b3a79f090291235f8fb382c5bcf51af4d2d7c13"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/configuration.py",
+      "sha256": "5968733f81f6e00a99d55cfa909385152578a262d8fdf0820c577869546a9006"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/initial_pose.py",
+      "sha256": "0da127e86863dc00a93097f4456112190e76b3e7aaa854e81c5f303aac20882f"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/keyboard.py",
+      "sha256": "cc1e15d555e400d7189ef6c6fc3ed7277fb7e58939c139955daceed1e0b75769"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/launching.py",
+      "sha256": "686dd43e9daf79d364e7d0bf6947b15590be3af8fc453a7e01445005ab87f535"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/package_sources.py",
+      "sha256": "b8e485a37267536557e073e0d8d350fe72128cc06a2b612350a5a71e6fac7fcb"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/preflight.py",
+      "sha256": "9b058298c6a0af35d82c05eb97ba51fe7b61203cb879ba3eb39176685bcf03b3"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/stop.py",
+      "sha256": "66259d66a7b727a9429fda4a265699fc83245b79df4afd4dd78161ab8275a79f"
+    },
+    {
+      "path": "src/racecar_bringup/racecar_bringup/waypoints.py",
+      "sha256": "197721c5cc08da78c35ec1cd5d1a1ce9af33eb9e9d33ffe97f7e306f48f3f02a"
+    },
+    {
+      "path": "src/racecar_bringup/resource/racecar_bringup",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/racecar_bringup/setup.cfg",
+      "sha256": "1c01bfa4433ae615db0ba87f1fae84d75c22dd448739e3d2121f78371c61f5d5"
+    },
+    {
+      "path": "src/racecar_bringup/setup.py",
+      "sha256": "56af8dace5349e5e31b972dcd1ddb0960445fbabb5b76d830867bb91f17df0be"
+    },
+    {
+      "path": "src/racecar_bringup/test/conftest.py",
+      "sha256": "881c75b76f0dbda56644c46c962ba459161ccc33dc333df15f0cebd16e38b062"
+    },
+    {
+      "path": "src/racecar_bringup/test/test_configuration.py",
+      "sha256": "daf3ded463cf0b5bb1cb3a4775de4391a5eae4102562520e13c29ef024442319"
+    },
+    {
+      "path": "src/racecar_bringup/test/test_launch_graph.py",
+      "sha256": "f98baafa7730ff1a07e5fc17ceef62cc3e30d4a5598938a82c9531cef11c71f3"
+    },
+    {
+      "path": "src/racecar_bringup/test/test_normal_launch.py",
+      "sha256": "3027f490225903b94b19bdeda4372b137447d666e98be2f8deeeb5f7f3fa56d5"
+    },
+    {
+      "path": "src/racecar_bringup/test/test_package_sources.py",
+      "sha256": "dcf60e5e3c9ea0b8fbe6e4858297776621f553a766d19262840c079442bd9b96"
+    },
+    {
+      "path": "src/racecar_control/CMakeLists.txt",
+      "sha256": "f2e2b2c3fce7cec8e92c40538987064b49f2ab16d44f3307345cb694d888c0b8"
+    },
+    {
+      "path": "src/racecar_control/include/racecar_control/control.hpp",
+      "sha256": "4af0a2e044755cf902d1542d2ea965a03d53b5915e5156d9ee55a8addb116476"
+    },
+    {
+      "path": "src/racecar_control/package.xml",
+      "sha256": "e8a4f8f2c0be45eba80d926c1f9c86cf123944258a31a811b20ded923eadd376"
+    },
+    {
+      "path": "src/racecar_control/src/command_gate_node.cpp",
+      "sha256": "0dc764e79614bc69963142c1654f3e01b4202927cdfb9fa0e37300a9cadab9dc"
+    },
+    {
+      "path": "src/racecar_control/src/kernel_benchmark.cpp",
+      "sha256": "aa3eea3414e96bf5f7cbea3d1b3934547a3440b3ae603f44fd8af06b1a1e5d89"
+    },
+    {
+      "path": "src/racecar_control/test/test_control.cpp",
+      "sha256": "f5bf5d3867228f1cfadb0353c22bc9ee7dbd35b9f976df20889b348d2143e607"
+    },
+    {
+      "path": "src/racecar_sensors/CMakeLists.txt",
+      "sha256": "6a5021701240fa3d809cf4f1a4d18c33506b630eabddf6e1b098140b78ad02aa"
+    },
+    {
+      "path": "src/racecar_sensors/include/racecar_sensors/bno055.hpp",
+      "sha256": "74b491fe66e2ef5876c2428db598cc696708bee59346d9d210645648d604b7db"
+    },
+    {
+      "path": "src/racecar_sensors/package.xml",
+      "sha256": "7bb31463a78ee3505513449e68ad0bbb7b0158df007cc2062f30537f950ac986"
+    },
+    {
+      "path": "src/racecar_sensors/src/bno055.cpp",
+      "sha256": "8365b6986cbb7011b300ab9b65dd53568ceb1dd18c40b5c70af8fb534f86fc90"
+    },
+    {
+      "path": "src/racecar_sensors/src/bno055_node.cpp",
+      "sha256": "f17f4feeb9acf15b4b725a135482382c8fb52482575224b3dfad49c018547c3c"
+    },
+    {
+      "path": "src/racecar_sensors/src/static_frames.cpp",
+      "sha256": "f441d59bbadf917e747eb3c660c376142587e1df0a7b9108b9278bc486c14060"
+    },
+    {
+      "path": "src/racecar_sensors/test/test_bno055.cpp",
+      "sha256": "d12a5927ae2d36c107baaa65a713961d018181b8520ad0b208de650b6ae065d5"
+    },
+    {
+      "path": "src/vesc_ackermann/CHANGELOG.rst",
+      "sha256": "8260a423f8796e66f16f86b642f32cd1f4ad9007d03b5fe2c448abb5f83a1457"
+    },
+    {
+      "path": "src/vesc_ackermann/CMakeLists.txt",
+      "sha256": "adb8946fdaf1709fca9951baef9037df1e614e74b21a553b9c9b4acbd1c408a1"
+    },
+    {
+      "path": "src/vesc_ackermann/LICENSE",
+      "sha256": "734854c0eaf3a6e5cc51b07eefe1cb0d78cc65b7736bb8141e7a39fde7586296"
+    },
+    {
+      "path": "src/vesc_ackermann/include/vesc_ackermann/ackermann_to_vesc.hpp",
+      "sha256": "88b0fefdaaf59150ae443e9bc7c53744294f8d76505834785f367f008723e481"
+    },
+    {
+      "path": "src/vesc_ackermann/include/vesc_ackermann/vesc_to_odom.hpp",
+      "sha256": "b3951ca3ce0f9043e19c79900fee7d44651f127690a2795550b3190ee10b6a3d"
+    },
+    {
+      "path": "src/vesc_ackermann/launch/ackermann_to_vesc_node.launch.xml",
+      "sha256": "0937a6a64219e98a30d5da91abc05b0f039ea0b0765a8efcc923fe945212c48a"
+    },
+    {
+      "path": "src/vesc_ackermann/launch/vesc_to_odom_node.launch.xml",
+      "sha256": "9f02b0c724ff9c7b6864aa8dffed5c556de03200126065d76cc1e828b7522533"
+    },
+    {
+      "path": "src/vesc_ackermann/package.xml",
+      "sha256": "1f6d5ac556ff06242b2292608397768963e838cfa30c38e97b7f43ef2afcce51"
+    },
+    {
+      "path": "src/vesc_ackermann/src/ackermann_to_vesc.cpp",
+      "sha256": "f1c00a0ac0d1628850cca3ff837832f2985172294ab64b678fe0189031d7ab4c"
+    },
+    {
+      "path": "src/vesc_ackermann/src/vesc_to_odom.cpp",
+      "sha256": "5802e2a411add31408b6d22dfd747f4226f7f448460a7650f82809828d7874db"
+    },
+    {
+      "path": "src/vesc_driver/CHANGELOG.rst",
+      "sha256": "580877f3af17925f918338a076a1cac29054c6719da7ac049ebdc62dbf55fcd3"
+    },
+    {
+      "path": "src/vesc_driver/CMakeLists.txt",
+      "sha256": "a7f7d6025fa8746b87ce45e58b9a08a5e066aed98aa4616051174fc83379e8f7"
+    },
+    {
+      "path": "src/vesc_driver/LICENSE",
+      "sha256": "734854c0eaf3a6e5cc51b07eefe1cb0d78cc65b7736bb8141e7a39fde7586296"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/crc.hpp",
+      "sha256": "097c5311a183c3bd4f90103654a45a113aaf1753c0c2ca1c1328b0629c251245"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/datatypes.hpp",
+      "sha256": "860e4b165637124219776d480f9b3449abfaee9615cc40841d7ec1cd83f30861"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/serial_port.hpp",
+      "sha256": "c6f94989c57c983a91d2cb174a3fcbd44718bfc46d468d3f53f30d7d66575344"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/vesc_device_uuid_lookup.hpp",
+      "sha256": "ef19938b161ef5a5f2f322794b489686ffa486c5250d8619005818ea91cfd739"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/vesc_driver.hpp",
+      "sha256": "91e08333b82e821841d7674607ec507d63510fc330db09d66995df8e9a39b2cd"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/vesc_interface.hpp",
+      "sha256": "10312b59fca0474b53ab841baa3f2e24bc46162e809d27a96a8dced041924b97"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/vesc_packet.hpp",
+      "sha256": "c8157f99f81a68ac0f9564e0cef1def53e4548b86337cbe18f53c8bfcc578aff"
+    },
+    {
+      "path": "src/vesc_driver/include/vesc_driver/vesc_packet_factory.hpp",
+      "sha256": "b337d36f8c112332e497393cd360bf3747f655cc171c76b1bbae369e92cbf945"
+    },
+    {
+      "path": "src/vesc_driver/launch/vesc_driver_node.launch.py",
+      "sha256": "f0d420ef8137117f5bfa2a8425f8f45a61db5bdeec53fd0cc46125d94d25f4e9"
+    },
+    {
+      "path": "src/vesc_driver/package.xml",
+      "sha256": "e0e07b2e0088dc723a51e0fb5134ae8f3297c866bca2da45ca1e84df43ae05a4"
+    },
+    {
+      "path": "src/vesc_driver/params/vesc_config.yaml",
+      "sha256": "0d2b3f2fcb1543de644ab39a99371bbce05d6d97d815ab222aa4f213d08886c7"
+    },
+    {
+      "path": "src/vesc_driver/scripts/99-vesc6.rules",
+      "sha256": "ede0a5402349174be404693cb4fe836fe8c576ca4a6a98ff7ca6e9af2d9b1074"
+    },
+    {
+      "path": "src/vesc_driver/scripts/vesc_device_lookup",
+      "sha256": "cb40aba78c084904145ace87470debf62caf38689f2e7da7e5f9714ce56b721e"
+    },
+    {
+      "path": "src/vesc_driver/src/vesc_device_namer.cpp",
+      "sha256": "3053118f83002603c3aecaca2d7a0cc5f8e0412371d978af67290395c9644a67"
+    },
+    {
+      "path": "src/vesc_driver/src/vesc_device_uuid_lookup.cpp",
+      "sha256": "cf21f41638bfc20553c56ef7f5f3c64371472efd37d1b9ea4ad4b87e69cdf815"
+    },
+    {
+      "path": "src/vesc_driver/src/vesc_driver.cpp",
+      "sha256": "f7cd058022b0998f3449d0b2057eb36d4b5104398369fd92010ac15a29e43f4b"
+    },
+    {
+      "path": "src/vesc_driver/src/vesc_interface.cpp",
+      "sha256": "caad7537994887e870ae4d5567e6491459576e14bcce43d4dc91ed1fbcdeba6d"
+    },
+    {
+      "path": "src/vesc_driver/src/vesc_packet.cpp",
+      "sha256": "404200ab65ae5775371624de466414ccfb5739d56c2dcc8d541c12c68fad0e62"
+    },
+    {
+      "path": "src/vesc_driver/src/vesc_packet_factory.cpp",
+      "sha256": "689cb8fcfffa32ed20bfb794835528434040778e896a5741736913793b2e690b"
+    },
+    {
+      "path": "src/vesc_driver/test/test_transport.cpp",
+      "sha256": "52db8a4c2e366faf36f47f0217216d7c993d2e11ee28457bb38652053e94b08d"
+    },
+    {
+      "path": "src/vesc_msgs/CHANGELOG.rst",
+      "sha256": "792f53e56aefd547bf152d136b4cd588ef1adcca8dc4de9f19fa1fa27d1057c6"
+    },
+    {
+      "path": "src/vesc_msgs/CMakeLists.txt",
+      "sha256": "1065d85acef3bf686b8062330433e86734ad7dc0cf0009be6f183b8973c90e58"
+    },
+    {
+      "path": "src/vesc_msgs/LICENSE",
+      "sha256": "734854c0eaf3a6e5cc51b07eefe1cb0d78cc65b7736bb8141e7a39fde7586296"
+    },
+    {
+      "path": "src/vesc_msgs/msg/VescImu.msg",
+      "sha256": "8cbefe558e69c322f72b6d2e3e5cd01388867167e8ed40a6fcf559f05c2ad385"
+    },
+    {
+      "path": "src/vesc_msgs/msg/VescImuStamped.msg",
+      "sha256": "7c6dd0f466cd9eaec6510a653cb57e8a9493b04457fc8b94c370c862dc0d82c6"
+    },
+    {
+      "path": "src/vesc_msgs/msg/VescState.msg",
+      "sha256": "07ac060cd7fa48be578e87f70132c9048c7af5df743f258ddb2af29e31fefc33"
+    },
+    {
+      "path": "src/vesc_msgs/msg/VescStateStamped.msg",
+      "sha256": "d4a669c957bb7a7f1c2bc8b19db646324af5e445368b3962ebd86b3a7778665e"
+    },
+    {
+      "path": "src/vesc_msgs/package.xml",
+      "sha256": "46b129a92510ba832cd9795f5af556713ee20dfdacbab9b95aa20e32a5a38d66"
+    },
+    {
+      "path": "tests/integration_runtime.py",
+      "sha256": "239114d26950301b2a269243828086d574b3c7392d7a8978eff6bfb869dcf494"
+    },
+    {
+      "path": "tests/launch_shutdown_runtime.py",
+      "sha256": "39a3dbda2ca20b05b5256ee03f2a333147653fe45fa6816442fad4e125774110"
+    },
+    {
+      "path": "tests/operator_runtime.py",
+      "sha256": "a4b4c35d046d935a2ec84295e3892bf55b494ab40813621ae61d17db6c793482"
+    },
+    {
+      "path": "tests/startup_shutdown_runtime.py",
+      "sha256": "ecd8130794162829fcfd3e7b69517ecdb3e86f275065209241f882762c6194aa"
+    },
+    {
+      "path": "tests/test_tools.py",
+      "sha256": "c76b42592a8825d38aabc14d5bdd3b1a9ffc03b9068abb7a5ef76d4f708f54ea"
+    },
+    {
+      "path": "tools/build_clean_inner.sh",
+      "sha256": "7e735c6c308d51288c269754cfcfe8a4010416101e840ded6fb91a292419c745"
+    },
+    {
+      "path": "tools/build_tx2.sh",
+      "sha256": "90fb81fa1e3e0d28723715d0c1784c48c2b927db570fca80c5879252f846a538"
+    },
+    {
+      "path": "tools/check_overlay.py",
+      "sha256": "f750c5cf4fa517c32f7e244d2210eec5592de44975a616eff91f1cfefa8bcf96"
+    },
+    {
+      "path": "tools/clean_env.py",
+      "sha256": "0d1fb6df9d29d27c1589285988a3293f72cc325b6e04dcae4d816d1098a4fddd"
+    },
+    {
+      "path": "tools/clean_shell.sh",
+      "sha256": "7fe8620913741b319f68e5fc3d4500ccb0db6a5a3c4a2f5bc4d9bb1b0bd4cb35"
+    },
+    {
+      "path": "tools/diagnose_startup.py",
+      "sha256": "a5c6e8922948fcdc8399cc8721aa66783eb213e7b32351eb3d7ebcef72a85bd6"
+    },
+    {
+      "path": "tools/lidar_sdk_known_fix.json",
+      "sha256": "d6721cf28794fcdd9b68d7b38fb5d20cf86cd14fc564da97ea5b1e6e4a95ad08"
+    },
+    {
+      "path": "tools/prepare_standalone.py",
+      "sha256": "fab1bd2287ee66832220e88c4fc289a30b9272f8388d435feacb7cfd000b06a4"
+    },
+    {
+      "path": "tools/prepare_workspace.py",
+      "sha256": "450469b3963a17a89d92ee88214febdc846b5c5a1b979efed833173986314087"
+    },
+    {
+      "path": "tools/profile_tx2.py",
+      "sha256": "aef0afd23731fd238669451425241ec7736f8c15ac2fb88bc575ea5cc97dff1c"
+    },
+    {
+      "path": "tools/racecar",
+      "sha256": "ecaf625895d9e5fcffd1c0af0101eb5497fcb5498ab08765a7f2fbfe915dc51e"
+    },
+    {
+      "path": "tools/start_normal.sh",
+      "sha256": "d46c148e38549ce1f9e2891524caec1a12fc0b4b20756d39c8dec122648b6405"
+    }
+  ]
+}

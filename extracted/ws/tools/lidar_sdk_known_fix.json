@@ -1,0 +1,7 @@
+{
+  "before_sha256": "0f1acab812daec1c1b4929a306fc595b79c8208eabf12451fdad7a71248a082b",
+  "before": "        Result<nullptr_t> ans = SL_RESULT_OK;",
+  "after": "        // Keep the outer result so channel-open failure reaches the caller.",
+  "scope": "Only the imported sllidar_ros2 SDK copy; never the donor workspace",
+  "verified_hardware_fix": false
+}

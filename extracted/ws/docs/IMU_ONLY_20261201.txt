@@ -1,0 +1,73 @@
+BNO055 — YALNIZ IMU BAŞLATMA, 1 ARALIK 2026
+
+Hedef çalışma alanı: /home/jetson/racecar_ws
+Kamera bağlı olmak zorunda değildir. imu_only.launch.py yalnız tek bno055_uart
+düğümünü açar. LiDAR, ZED, VESC, motor, EKF, RViz veya SLAM başlatmaz.
+
+YAZILIM DÜZENLEMELERİ
+- Başlangıçta UART açıldıktan sonra 250 ms beklenir.
+- CHIP_ID okuması en çok 5 kez denenir; denemeler arası 200 ms beklenir.
+  Kimlik doğrulanmadan sensör yapılandırmasına geçilmez. Yapılandırmanın
+  ortasında başarısızlık olursa yazma işlemleri körlemesine tekrar edilmez.
+- İşlem başındaki ek baytlar en çok 64 bayt ve mevcut zaman aşımı içinde
+  taranarak gerçek BB/EE yanıt başlığı aranır. Yanıtın uzunluğu, kimlik baytı
+  ve örnek quaternion'u yine doğrulanır. Komut yansıması tek başına başarı değildir.
+- rx_prefix ve discarded_bytes hata mesajında görülür; ilk 16 alınan bayt saklanır.
+- Mevcut araç profilinin port/eksen/kalibrasyon/100 Hz/100 ms ayarları kullanılır.
+  Yeni kaynaklar araçtaki vehicle.yaml dosyasını değiştirmez.
+- Sensör reseti veya kalibrasyon offseti yazısı eklenmedi.
+
+YAYINLAR
+/imu/raw : Geçerli sensör örnekleri. Gyro kalibrasyon eşiği beklenmeden görünür.
+           Sahte/sıfır doldurulmuş veri üretilmez. Raw orientation_covariance[0]=-1
+           olduğundan yönelim kalitesi kullanılabilir kabul edilmez.
+/imu     : Mevcut gyro kalibrasyon şartını geçen örnekler. Araç sürüş denetimi ve
+           EKF bu yayını kullanmaya devam eder; korumalar değiştirilmedi.
+/racecar/imu_status : gyro_cal, valid_samples, raw_published, published ve hata sayısı.
+Frame: imu_link. İvme m/s^2 (yerçekimi dahil), açısal hız rad/s.
+Ham yayın bu IMU-only başlatmada varsayılan açıktır. Normal bringup'ta ham
+yayın varsayılan kapalıdır; mevcut kalibrasyon şartı korunur.
+
+KURULUM VE AÇMA SIRASI — DOCKER İÇİNDE
+Önce çalışan bringup/inspect/eski BNO sürücüsünü kendi terminalinde Ctrl+C ile
+kapat. Aynı UART'ı kullanan iki başlatma çalıştırma.
+
+1) Kaynakları yedekli uygula:
+/usr/bin/python3 /tmp/Racecar_IMU_Kur_20261201.py --apply
+
+2) Yalnız racecar_sensors ve racecar_bringup paketlerini derle:
+bash /home/jetson/racecar_ws/tools/build_imu.sh
+
+3) Yalnız IMU'yu başlat ve bu terminali açık bırak:
+/home/jetson/racecar_ws/tools/racecar imu
+
+İstersen normal ROS launch yazımı:
+bash /home/jetson/racecar_ws/tools/clean_shell.sh
+ros2 launch racecar_bringup imu_only.launch.py
+
+İKİNCİ DOCKER TERMİNALİNDE
+Ham ölçüm hızını gözle:
+/home/jetson/racecar_ws/tools/racecar topic hz /imu/raw
+
+Bu hız gözlemini Ctrl+C ile kapat; bir gerçek mesaj al:
+/home/jetson/racecar_ws/tools/racecar topic echo /imu/raw --once --qos-reliability best_effort
+
+Kalibrasyon/veri durumunu gözle:
+/home/jetson/racecar_ws/tools/racecar imu-status
+
+Kalibrasyon eşiği geçtikten sonra /imu hızını gözle:
+/home/jetson/racecar_ws/tools/racecar topic hz /imu
+
+Sadece IMU çalışırken genel check --live komutunun LiDAR/VESC/EKF/TF başarısı
+beklenmez; bu komut bütün araç içindir. Burada yukarıdaki IMU yayınları incelenir.
+Ham yayın geldiği halde /imu gelmiyorsa status içindeki gyro_cal ve published
+alanlarını paylaş. Ham yayın da gelmiyorsa başlangıç/hata çıktısının tamamını paylaş.
+
+DURDURMA
+IMU başlatma terminalinde Ctrl+C.
+
+DOĞRULAMA SINIRI
+Başlatma yapısı ve seri yanıt işleme yerelde gerçek araçtan bağımsız sınandı.
+Asistan araçta sürücü, kamera, motor, seri sorgu veya derleme çalıştırmadı.
+Yapılan düzenlemeler geçerli BNO055 yanıtını beklemeyi iyileştirir; araçta ölçüm
+üretiminin başarılı olduğunu ancak kullanıcı denemesi doğrulayabilir.

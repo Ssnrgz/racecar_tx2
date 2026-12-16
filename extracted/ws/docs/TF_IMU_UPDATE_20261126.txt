@@ -1,0 +1,94 @@
+TF SORGUSU DÜZELTMESİ VE IMU KİMLİK TANILAMASI — 26 KASIM 2026
+
+GÖZLENEN DURUM
+LiDAR yeniden takılınca CP2102/ttyUSB1 ve /dev/lidar oluştu. Yeni sllidar sürücüsü
+Express taramayı başlattı, sağlık OK, /scan kullanıcı ölçümünde yaklaşık 11,4 Hz.
+VESC bağlantısı başarılı. BNO055 CHIP_ID aşamasında aa 01 başlığıyla kapanıyor;
+/imu yayıncı sayısı 0. Bu yüzden yeni çalışma alanının paket kökenleri doğru olsa
+da haritalama/sürüş kabulü henüz tamamlanmadı.
+
+TF UYARISI
+Kontrol düğümündeki tek executor aynı zamanda TF callback'lerini işletiyor.
+Humble ROS Buffer sorgu yolu ayrı TF thread'i gerektiriyor. Yeni kod, aynı mevcut
+Buffer'ın BufferCore önbelleğinden tarama zamanına göre doğrudan sorguluyor.
+Bekleme/polling veya ek thread eklenmez. Eksik TF'de tarama geçersiz kalır; sensör,
+TF, odometri, zaman aşımı ve motor izni korumaları korunur. Sadece uyarı gizlenmez;
+uygunsuz API yolu değiştirilir. tf2 bağımlılığı açıkça eklenir.
+Regresyon kaynağına eksik TF'de duruş, TF geri gelince toparlanma ve bu uyarının
+olmaması kontrolleri eklendi. Bunlar kullanıcı talebi gereği çalıştırılmadı.
+
+IMU TANILAMA DOSYASI
+probe_imu_identity.py mevcut profildeki IMU portunu ve FTDI USB kimliğini doğrular.
+Başka port kullanıcısı varsa durur. Önceki Python sürücüsündeki pySerial ayarlarıyla
+115200/8N1 kullanır, yalnız bir kez AA 01 00 01 kimlik okuma sorgusu gönderir.
+300 ms'lik yanıttaki en fazla 64 baytı eksiksiz raporlar. Düğümün iki başlık baytı
+kaydına göre daha fazla bilgi sağlar. Boşta gelen baytlar, tty echo/canonical
+bayrakları ve isteğin aynısıyla başlayan yanıt ayrıca raporlanır.
+Beklenen başarılı kimlik cevabı BB 01 A0'dır. Yanıtta AA 01 görülmesi tek başına
+kablolama arızasını kanıtlamaz; giden isteğin başlangıcıyla aynı olması nedeniyle
+yankı olasılığı incelenir. Tanılama bozuk paketi kabul etmez veya sürücüyü değiştirmez.
+Sensöre yapılandırma/register yazma, reset, kalibrasyon veya motor komutu göndermez.
+UART açılışında DTR/RTS kontrol hatlarının durumu değişebilir.
+Bosch kaynakları:
+https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf
+https://www.bosch-sensortec.com/media/boschsensortec/downloads/application_notes_1/bst-bno055-an012.pdf
+
+KURULUM — KOMUTLAR TEK TEK
+1. Inspect'in çalıştığı terminalde Ctrl+C ile inspect'i kapat. Topic hz açıksa onu da
+   kendi terminalinde Ctrl+C ile kapat. Otomatik süreç kapatma yapılmaz.
+
+2. Dizüstü jenje@jenje terminalinde dosyayı araca gönder:
+
+scp /home/jenje/Documents/Codex/2026-11-23/ss/outputs/racecar_tf_imu_diagnostics_20261126.tar.gz racecar@10.198.253.220:~/
+
+3. Araçta racecar@ubuntu terminalinde, Docker dışında konteynere kopyala:
+
+docker cp /home/racecar/racecar_tf_imu_diagnostics_20261126.tar.gz osman:/tmp/
+
+4. Bağımsız Docker terminali aç:
+
+docker exec -it osman bash
+
+5. Docker içinde güncellemeyi aç:
+
+tar -xzf /tmp/racecar_tf_imu_diagnostics_20261126.tar.gz -C /tmp
+
+6. Önce yalnız dosya sürümlerini kontrol et:
+
+/usr/bin/python3 /tmp/racecar_tf_imu_diagnostics_20261126/apply_update.py
+
+Beklenen kaynak sürümü eşleşmezse çıktıyı paylaş; zorla üzerine yazma. Kontrol
+başarılıysa aşağıdaki komut yeni çalışma alanında yedek alıp kaynakları günceller.
+
+7. Kaynak güncellemesini uygula:
+
+/usr/bin/python3 /tmp/racecar_tf_imu_diagnostics_20261126/apply_update.py --apply
+
+Eski ros2_ws ve racecar_tx2_ws ile vehicle.yaml değişmez. Yedek yeni clean_ws içindeki
+data/runs/offline_update_... altındadır. Kurucu derleme veya başlatma yapmaz.
+
+8. Hiçbir launch açık değilken yalnız IMU kimlik tanılamasını çalıştır:
+
+/usr/bin/python3 /home/jetson/racecar_ws/tools/probe_imu_identity.py
+
+Bunun için derleme gerekmez. Bu komutun TAM çıktısını paylaş. Hata/yanlış USB kimliği/
+meşgul port bildirirse başka bir porta yönlendirme veya yeniden deneme yapma.
+
+9. TF kaynak düzeltmesini derle:
+
+bash /home/jetson/racecar_ws/tools/build_tx2.sh
+
+Derleme çıktısını paylaş. Başarısızsa launch açma. Bu derleme sensör açmaz.
+
+10. Derleme başarılıysa incelemeyi yeniden aç:
+
+/home/jetson/racecar_ws/tools/racecar inspect
+
+IMU kimlik sorunu çözülmeden bu düzeltme /imu yayıncısını oluşturmaz. İncelemede
+sürüş izni ve ZED kapalıdır. Beklenen TF düzeltmesi sonucu, tekrar eden dedicated
+thread uyarısının kaybolmasıdır; gerçek araçta sonuç kullanıcı çıktısıyla doğrulanacak.
+
+DOĞRULAMA SINIRI
+Asistan araca bağlanmadı, güncellemeyi araçta uygulamadı; derleme, birim/ROS testleri,
+seri sorgu veya araç başlatması yapmadı. Yalnız yerel dosya ve arşiv hazırlığı ile
+sözdizimi kontrolü yapıldı. IMU sorununun çözüldüğü iddia edilmez.
