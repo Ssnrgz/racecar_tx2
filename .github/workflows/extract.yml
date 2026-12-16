@@ -14,14 +14,12 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL https://github.com/google/go-containerregistry/releases/download/v0.20.2/go-containerregistry_Linux_x86_64.tar.gz | tar xz -C /tmp crane
-          mkdir /tmp/out extracted
+          rm -rf extracted; mkdir /tmp/out extracted
           /tmp/crane export --platform linux/arm64 ssnrgz/racecar_tx2:latest - | tee >(tar t | grep -E '^home/jetson/racecar_ws/' | cut -d/ -f4-6 | sort | uniq -c > /tmp/listing.txt) \
             | tar x -C /tmp/out --no-same-owner --wildcards \
-              --exclude='*/.git/*' --exclude='*/__pycache__/*' --exclude='*.db3' --exclude='*.mcap' \
-              'home/jetson/racecar_ws/src/racecar_*' 'home/jetson/racecar_ws/maps*'
+              --exclude='*/.git/*' --exclude='*/__pycache__/*' --exclude='*/build/*' --exclude='*/install/*' --exclude='*/log/*' --exclude='*/data/*' --exclude='*/vendor/*' --exclude='*.db3' --exclude='*.mcap' \
+              'home/jetson/racecar_ws/src/rf2o_laser_odometry*' 'home/jetson/racecar_ws/src/vesc_*' 'home/jetson/racecar_ws/tools*' 'home/jetson/racecar_ws/tests*' 'home/jetson/racecar_ws/docs*' 'home/jetson/racecar_ws/LICENSE' 'home/jetson/racecar_ws/NOTICE.txt' 'home/jetson/racecar_ws/README.md' 'home/jetson/racecar_ws/*.json' 'home/jetson/racecar_ws/VERSION' 'home/jetson/racecar_ws/UNDERLAY.path'
           sleep 2
-          /tmp/crane digest ssnrgz/racecar_tx2:latest > extracted/DIGEST
-          mv /tmp/listing.txt extracted/LISTING
           mv /tmp/out/home/jetson/racecar_ws extracted/ws
       - name: Refuse to publish anything that looks like a credential
         run: |
