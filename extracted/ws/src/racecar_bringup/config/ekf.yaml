@@ -1,0 +1,9 @@
+# Runtime EKF parameters are generated from configuration.ekf_parameters().
+# This file documents the frame and topic contract, not a second tuning source.
+frames: [map, odom, base_link, laser, imu_link]
+wheel_odometry: /wheel/odometry
+imu: /imu0
+filtered_odometry: /odometry/filtered
+tf_owner_odom_base_link: robot_localization
+tf_owner_map_odom_mapping: slam_toolbox
+tf_owner_map_odom_navigation: amcl
