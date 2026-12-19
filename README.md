@@ -22,6 +22,11 @@ docker pull ssnrgz/racecar_tx2:latest
 
 All real-time runtime nodes (sensor drivers, filtering, EKF fusion, Nav2, safety gate, and mission execution) are implemented in **C++ / C++17**; Python is used only for ROS 2 launch files.
 
+### Repository Status
+- **The tested system is the Docker image** [`ssnrgz/racecar_tx2:latest`](https://hub.docker.com/r/ssnrgz/racecar_tx2) (`sha256:3518fa62...`). The demo video was recorded with it on the vehicle.
+- **This repository is a reference copy of the main sources**: C++ nodes, configuration, launch files and the behavior tree. Build files (`package.xml`, `CMakeLists.txt`), headers, maps and third-party drivers live only in the image, so the stack cannot be built from this repository alone. Use the image to run it.
+- **Autonomous reversing is disabled on purpose.** `command_gate` sets every reverse command from Nav2 to zero, in line with the no-reverse rule of the TEKNOFEST Robotaksi Passenger Autonomous Vehicle Competition (ready-made vehicle category). The Nav2 settings that can produce reverse motion (`allow_reversing: true`, `REEDS_SHEPP`, the `BackUp` recovery) were kept as they were tested; the gate blocks their output, so the car never reverses autonomously. Manual keyboard reverse is still allowed.
+
 ### System Architecture & Algorithms
 
 ```text
@@ -130,6 +135,11 @@ docker pull ssnrgz/racecar_tx2:latest
 ```
 
 Çalışma zamanındaki tüm gerçek zamanlı düğümler (sensör sürücüleri, filtreleme, 4-sensörlü EKF füzyonu, Nav2, güvenlik kapısı ve görev yöneticisi) **C++ / C++17** ile çalışır; Python yalnızca launch dosyalarında kullanılır.
+
+### Repo Durumu
+- **Test edilen sistem Docker imajıdır:** [`ssnrgz/racecar_tx2:latest`](https://hub.docker.com/r/ssnrgz/racecar_tx2) (`sha256:3518fa62...`). Demo videosu bu imajla, araç üzerinde çekildi.
+- **Bu repo ana kaynakların referans kopyasıdır:** C++ düğümleri, ayar ve launch dosyaları ile davranış ağacı. Derleme dosyaları (`package.xml`, `CMakeLists.txt`), başlık dosyaları, haritalar ve üçüncü taraf sürücüler yalnızca imajda bulunur; bu yüzden sistem tek başına bu repodan derlenemez. Çalıştırmak için imajı kullanın.
+- **Otonom geri gitme bilinçli olarak kapalıdır.** TEKNOFEST Robotaksi Binek Otonom Araç Yarışması Hazır Araç Kategorisi'ndeki geri gitmeme kuralı gereği `command_gate`, Nav2'den gelen tüm geri komutlarını sıfırlar. Geri hareket üretebilen Nav2 ayarları (`allow_reversing: true`, `REEDS_SHEPP`, `BackUp` kurtarması) test edildiği haliyle bırakıldı; kapı bunların çıktısını engellediği için araç otonom modda geri gitmez. Manuel klavye ile geri sürüş açıktır.
 
 ### Sistem Mimarisi ve Algoritmalar
 
